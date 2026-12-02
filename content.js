@@ -713,6 +713,21 @@
   }
 
   function evaluate() {
+    evaluateInner();
+    syncCanvas();
+  }
+
+  /** Báo cho canvas-dark.js (MAIN world) bật/tắt việc đổi màu nội dung canvas. */
+  let canvasSent = null;
+  function syncCanvas() {
+    const on = alive && state === 'applied' && (settings.canvasAll || CANVAS_HOSTS.test(siteKey));
+    const detail = JSON.stringify({ on, oled: settings.oled, pureWhite: settings.pureWhite });
+    if (detail === canvasSent) return;
+    canvasSent = detail;
+    document.dispatchEvent(new CustomEvent('smart-dark-canvas', { detail }));
+  }
+
+  function evaluateInner() {
     if (!alive) return;
     clearTimeout(evalTimer);
     const mode = siteMode();
