@@ -829,6 +829,7 @@
     }
     if (reapply && state === 'applied') { revertAll(); applyAll(); }
     if (reeval) evaluate();
+    syncCanvas();
   }
 
   async function boot() {
