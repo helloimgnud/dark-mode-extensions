@@ -37,7 +37,11 @@ sáng/tối. Nếu trang tự bật dark mode của nó, extension tự rút lui
 - **Nền**: chỉ nền sáng mới bị làm tối, có giữ tông màu và thứ bậc (trắng → `#121212`, xám nhạt → nhỉnh hơn
   một chút, vàng cảnh báo → nâu vàng tối…). Nền tối/màu đậm sẵn có (nút xanh, thanh header tối) giữ nguyên.
 - Viền, bóng, gradient sáng → tối. Icon SVG màu tối → sáng. Ô nhập, thanh cuộn dùng `color-scheme: dark`.
-- Ảnh, video, canvas **không** bị đảo màu.
+- Ảnh, video **không** bị đảo màu.
+- **Canvas (Google Sheets / Docs)**: các ứng dụng vẽ nội dung bằng `<canvas>` được xử lý bởi `canvas-dark.js`
+  (chạy trong MAIN world, móc vào lệnh vẽ 2D). Nền trắng/xám trung tính → tối, chữ → trắng, đường kẻ → sáng mờ.
+  **Màu nền ô do người dùng định dạng được giữ nguyên** (vẫn sáng), chữ trong các ô đó giữ màu gốc để đọc được.
+  Mặc định chỉ bật cho `docs.google.com`; tuỳ chọn trong popup để bật cho mọi trang.
 - Nội dung thêm động, đổi class, hover, Shadow DOM đều được xử lý. Hover kiểu `tr:hover td` (ví dụ bảng file
   của GitLab/GitHub) làm tối cả dòng chứ không chỉ ô đang trỏ chuột.
 

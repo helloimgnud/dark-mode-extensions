@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const DEFAULTS = { enabled: true, pureWhite: false, oled: false };
+const DEFAULTS = { enabled: true, pureWhite: false, oled: false, canvasAll: false };
 
 let tab = null;
 let status = null;
@@ -15,8 +15,9 @@ async function init() {
   $('enabled').checked = settings.enabled;
   $('pureWhite').checked = settings.pureWhite;
   $('oled').checked = settings.oled;
+  $('canvasAll').checked = settings.canvasAll;
 
-  for (const id of ['enabled', 'pureWhite', 'oled']) {
+  for (const id of ['enabled', 'pureWhite', 'oled', 'canvasAll']) {
     $(id).addEventListener('change', async () => {
       settings[id] = $(id).checked;
       await chrome.storage.local.set({ settings });
