@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Smart Dark</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Dark</h1>
+    <label class="switch" title="Bật / tắt toàn bộ">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="site">
+    <div class="host" id="host">—</div>
+    <div class="status" id="status">Đang kiểm tra…</div>
+    <div class="score" id="score"></div>
+    <div class="seg" id="mode">
+      <button data-mode="auto" title="Chỉ chuyển khi trang đang là nền sáng">Tự động</button>
+      <button data-mode="on" title="Luôn ép nền tối cho trang này">Luôn tối</button>
+      <button data-mode="off" title="Không bao giờ chỉnh sửa trang này">Tắt</button>
+    </div>
+    <button class="inject" id="inject" hidden>Kích hoạt trên tab này</button>
+  </section>
+
+  <section class="opts">
+    <label>
+      <input type="checkbox" id="pureWhite">
+      <span>Mọi chữ đều trắng tuyệt đối<small>Kể cả link và chữ màu (mặc định: chữ màu giữ tông nhưng được đẩy rất sáng)</small></span>
+    </label>
+    <label>
+      <input type="checkbox" id="oled">
+      <span>Nền đen tuyệt đối #000<small>Hợp màn OLED (mặc định: #121212)</small></span>
+    </label>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
