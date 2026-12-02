@@ -38,7 +38,8 @@ sáng/tối. Nếu trang tự bật dark mode của nó, extension tự rút lui
   một chút, vàng cảnh báo → nâu vàng tối…). Nền tối/màu đậm sẵn có (nút xanh, thanh header tối) giữ nguyên.
 - Viền, bóng, gradient sáng → tối. Icon SVG màu tối → sáng. Ô nhập, thanh cuộn dùng `color-scheme: dark`.
 - Ảnh, video, canvas **không** bị đảo màu.
-- Nội dung thêm động, đổi class, hover, Shadow DOM đều được xử lý.
+- Nội dung thêm động, đổi class, hover, Shadow DOM đều được xử lý. Hover kiểu `tr:hover td` (ví dụ bảng file
+  của GitLab/GitHub) làm tối cả dòng chứ không chỉ ô đang trỏ chuột.
 
 ## Popup
 
