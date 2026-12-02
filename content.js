@@ -793,6 +793,7 @@
     revertAll();
     removeProvisional();
     state = 'off';
+    syncCanvas();
     document.removeEventListener('mouseover', onPointerOver, true);
   }
 
