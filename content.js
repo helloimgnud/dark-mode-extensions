@@ -427,7 +427,11 @@
       }) : null;
 
       for (const el of batch) { const rec = recs.get(el); if (rec) restoreEl(el, rec); }
+      // Lớp nền tối tạm (chống chớp trắng) phải tắt khi đọc màu gốc, nếu không <html>/<body>
+      // sẽ bị đọc là "đã tối" → không được ghi đè → trắng trở lại khi lớp tạm bị gỡ.
+      if (provSheet) provSheet.disabled = true;
       const infos = batch.map(readInfo);
+      if (provSheet) provSheet.disabled = false;
       for (const info of infos) writeInfo(info);
 
       if (saved) {
