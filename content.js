@@ -21,7 +21,9 @@
   // ───────────────────────── Cấu hình ─────────────────────────
   const IS_TOP = window === window.top;
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const DEFAULTS = { enabled: true, pureWhite: false, oled: false };
+  const DEFAULTS = { enabled: true, pureWhite: false, oled: false, canvasAll: false };
+  // Trang vẽ nội dung chính bằng <canvas> → bật đổi màu canvas mặc định (Google Sheets, Docs, Slides).
+  const CANVAS_HOSTS = /(^|\.)docs\.google\.com$/;
 
   const BG_LIGHT = 0.2;    // nền có luminance > ngưỡng này sẽ bị làm tối
   const PAGE_LIGHT = 0.4;  // trung vị luminance nền ≥ ngưỡng → trang sáng
