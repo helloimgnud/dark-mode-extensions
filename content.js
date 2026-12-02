@@ -333,6 +333,9 @@
       shadow: cs.boxShadow,
       opacity: cs.opacity,
       anim: cs.animationName,
+      // Với <html>: đọc luôn nền <body> ở pha đọc (khi lớp tạm đang tắt) để quyết định có tô canvas không.
+      bodyBg: el === document.documentElement && document.body
+        ? getComputedStyle(document.body).backgroundColor : null,
     };
   }
 
