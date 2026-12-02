@@ -348,8 +348,7 @@
     if (bg && bg.a > 0 && lum(bg) > BG_LIGHT) {
       setProp(el, 'background-color', fmt(mapBg(bg)));
     } else if (el === document.documentElement && paintRoot && (!bg || bg.a < 1)) {
-      const body = document.body;
-      const bb = body && parseColor(getComputedStyle(body).backgroundColor);
+      const bb = parseColor(info.bodyBg);
       // Body có nền riêng thì để nó tự lan ra canvas; chỉ tô <html> khi cả hai đều trong suốt.
       if (!bb || bb.a < 1) setProp(el, 'background-color', fmt(baseColor()));
     }
